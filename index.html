@@ -82,25 +82,50 @@ button{background:#36d9ff;color:#001522;font-weight:bold}
 <script>
 let voiceOn=true;
 
-function reply(text){
+function reply(text) {
  const chat=document.getElementById("chat");
  const box=document.createElement("div");
  box.className="msg";
+
  const label=document.createElement("b");
  label.textContent="JARVIS:";
+
  const content=document.createElement("div");
  content.textContent=text;
+
  box.append(label,content);
  chat.appendChild(box);
  chat.scrollTop=chat.scrollHeight;
 
  if(voiceOn && "speechSynthesis" in window){
   speechSynthesis.cancel();
-  let speech=new SpeechSynthesisUtterance(text);
-  speech.lang=document.getElementById("language").value;
+
+  const speech=new SpeechSynthesisUtterance(text);
+  const lang=document.getElementById("language").value;
+  speech.lang=lang;
+
+  const voices=speechSynthesis.getVoices();
+
+  let selectedVoice=null;
+
+  if(lang.startsWith("en")){
+   selectedVoice=
+    voices.find(v=>v.lang==="en-GB" &&
+    /male|daniel|oliver|george/i.test(v.name))
+    || voices.find(v=>v.lang==="en-GB");
+  }
+
+  if(selectedVoice){
+   speech.voice=selectedVoice;
+  }
+
+  speech.rate=0.88;
+  speech.pitch=0.82;
+  speech.volume=1;
+
   speechSynthesis.speak(speech);
  }
-}
+ }
 
 function send(){
  let input=document.getElementById("message");
