@@ -3,56 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06111f">
 <title>JARVIS AI</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#06111f;color:#eafaff;
- font-family:Arial,sans-serif;text-align:center;
+* {
+ box-sizing: border-box;
 }
-header{padding:35px 15px 20px}
-.orb{
- width:100px;height:100px;margin:auto;border-radius:50%;
- border:3px solid #36d9ff;
- box-shadow:0 0 35px #00cfff;
- display:grid;place-items:center;
+
+body {
+ margin: 0;
+ min-height: 100vh;
+ background: #06111f;
+ color: #eafaff;
+ font-family: Arial, sans-serif;
+ text-align: center;
 }
-.orb span{
- width:55px;height:55px;border-radius:50%;
- background:linear-gradient(135deg,#fff,#00aaff);
+
+header {
+ padding: 30px 15px 10px;
 }
-h1{letter-spacing:7px;color:#62dcff}
-p{color:#a8c6d8}
-main{
- max-width:600px;margin:15px auto;padding:18px;
- background:#102238;border:1px solid #24506a;
- border-radius:20px;
+
+h1 {
+ color: #00d9ff;
+ font-size: 38px;
+ letter-spacing: 7px;
+ text-shadow: 0 0 18px #00bfff;
+ margin-bottom: 8px;
 }
-#chat{
- height:280px;overflow-y:auto;text-align:left;
- background:#071522;padding:12px;border-radius:12px;
+
+.subtitle {
+ color: #8caeba;
+ font-size: 13px;
+ letter-spacing: 3px;
 }
-.msg{padding:10px;margin:8px 0;border-radius:10px;background:#18354b}
-.user{background:#07506b;text-align:right}
-input,select,button{
- padding:12px;border-radius:10px;border:0;margin:5px;
+
+.orb {
+ width: 155px;
+ height: 155px;
+ margin: 25px auto;
+ border-radius: 50%;
+ background: radial-gradient(circle,
+ #ffffff 0%,
+ #00d9ff 12%,
+ #0077ff 40%,
+ #06111f 72%);
+ box-shadow:
+ 0 0 25px #00cfff,
+ 0 0 65px #0077ff,
+ inset 0 0 25px #ffffff;
+ animation: pulse 2.5s infinite alternate;
 }
-input{width:65%;background:#eafaff}
-button{background:#36d9ff;color:#001522;font-weight:bold}
-#status{color:#58e6b0}
+
+@keyframes pulse {
+ from {
+  transform: scale(.94);
+  box-shadow: 0 0 20px #00cfff, 0 0 45px #0077ff;
+ }
+ to {
+  transform: scale(1.04);
+  box-shadow: 0 0 35px #00cfff, 0 0 85px #0077ff;
+ }
+}
+
+#status {
+ color: #00e5ff;
+ font-size: 13px;
+ letter-spacing: 2px;
+ margin: 15px;
+}
+
+.panel {
+ width: 92%;
+ max-width: 650px;
+ margin: 20px auto;
+ padding: 18px;
+ border: 1px solid #075577;
+ border-radius: 15px;
+ background: #0a1b2c;
+ box-shadow: 0 0 20px #002d49;
+}
+
+select, input {
+ width: 100%;
+ padding: 14px;
+ margin: 8px 0;
+ border: 1px solid #087da5;
+ border-radius: 8px;
+ background: #06111f;
+ color: white;
+ font-size: 15px;
+ outline: none;
+}
+
+button {
+ padding: 13px 17px;
+ margin: 5px;
+ border: 1px solid #00cfff;
+ border-radius: 8px;
+ background: #073b59;
+ color: #ffffff;
+ font-size: 14px;
+ cursor: pointer;
+}
+
+button:disabled {
+ opacity: .5;
+ cursor: not-allowed;
+}
+
+button:hover {
+ box-shadow: 0 0 12px #00cfff;
+}
+
+#chat {
+ height: 260px;
+ overflow-y: auto;
+ text-align: left;
+ padding: 12px;
+ margin-top: 12px;
+ border: 1px solid #075577;
+ border-radius: 10px;
+ background: #04101c;
+}
+
+.msg {
+ padding: 11px;
+ margin: 9px 0;
+ border-radius: 8px;
+ background: #0b2940;
+ line-height: 1.5;
+ overflow-wrap: anywhere;
+ white-space: pre-wrap;
+}
+
+.msg.user {
+ background: #123d55;
+ color: #bceeff;
+}
+
+.controls {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: center;
+ gap: 5px;
+}
+
+footer {
+ padding: 20px;
+ color: #58798b;
+ font-size: 11px;
+}
+
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="orb"><span></span></div>
- <h1>J.A.R.V.I.S.</h1>
- <p>Your Personal AI Assistant</p>
- <p id="status">SYSTEM ONLINE</p>
+ <h1>JARVIS</h1>
+ <div class="subtitle">PERSONAL AI ASSISTANT</div>
 </header>
 
-<main>
+<div class="orb"></div>
+
+<div id="status">SYSTEM ONLINE</div>
+
+<main class="panel">
+
+ <label for="language">SELECT LANGUAGE</label>
+
  <select id="language">
-  <option value="en-IN">English</option>
+  <option value="en-IN">English (India)</option>
   <option value="hi-IN">Hindi</option>
   <option value="bn-IN">Bengali</option>
   <option value="ta-IN">Tamil</option>
@@ -67,115 +189,169 @@ button{background:#36d9ff;color:#001522;font-weight:bold}
   <option value="as-IN">Assamese</option>
  </select>
 
- <div id="chat">
-  <div class="msg"><b>JARVIS:</b><br>
-  Hello! I am ready. How may I help you?</div>
+ <div id="chat" aria-live="polite">
+  <div class="msg">
+   <b>JARVIS:</b>
+   <div>Good evening. JARVIS systems are online. How may I assist you?</div>
+  </div>
  </div>
 
- <input id="message" placeholder="Enter your command...">
- <button onclick="send()">SEND</button>
- <br>
- <button onclick="listen()">🎙 SPEAK</button>
- <button onclick="toggleVoice()" id="voiceBtn">🔊 VOICE ON</button>
+ <input
+  id="message"
+  type="text"
+  placeholder="Ask JARVIS anything..."
+  autocomplete="off"
+ >
+
+ <div class="controls">
+  <button id="sendBtn" onclick="send()">SEND</button>
+  <button id="micBtn" onclick="listen()">🎙 SPEAK</button>
+  <button id="voiceBtn" onclick="toggleVoice()">🔊 VOICE ON</button>
+ </div>
+
 </main>
 
+<footer>
+ JARVIS AI SYSTEM | VERSION 3.0
+</footer>
+
 <script>
-let voiceOn=true;
+
+const API_URL =
+ "https://jarvis-ai-brain-3qji.onrender.com/chat";
+
+let voiceOn = true;
+let busy = false;
+let recognition = null;
+
+
+// CHAT DISPLAY
+
+function addMessage(sender, text, className = "msg") {
+
+ const chat = document.getElementById("chat");
+
+ const box = document.createElement("div");
+ box.className = className;
+
+ const label = document.createElement("b");
+ label.textContent = sender + ":";
+
+ const content = document.createElement("div");
+ content.textContent = text;
+
+ box.append(label, content);
+ chat.appendChild(box);
+
+ chat.scrollTop = chat.scrollHeight;
+
+ return box;
+}
+
+
+// VOICE RESPONSE
 
 function reply(text) {
- const chat=document.getElementById("chat");
- const box=document.createElement("div");
- box.className="msg";
 
- const label=document.createElement("b");
- label.textContent="JARVIS:";
+ addMessage("JARVIS", text);
 
- const content=document.createElement("div");
- content.textContent=text;
-
- box.append(label,content);
- chat.appendChild(box);
- chat.scrollTop=chat.scrollHeight;
-
- if(voiceOn && "speechSynthesis" in window){
-  speechSynthesis.cancel();
-
-  const speech=new SpeechSynthesisUtterance(text);
-  const lang=document.getElementById("language").value;
-  speech.lang=lang;
-
-  const voices=speechSynthesis.getVoices();
-
-  let selectedVoice=null;
-
-  if(lang.startsWith("en")){
-   selectedVoice=
-    voices.find(v=>v.lang==="en-GB" &&
-    /male|daniel|oliver|george/i.test(v.name))
-    || voices.find(v=>v.lang==="en-GB");
-  }
-
-  if(selectedVoice){
-   speech.voice=selectedVoice;
-  }
-
-  speech.rate=0.88;
-  speech.pitch=0.82;
-  speech.volume=1;
-
-  speechSynthesis.speak(speech);
- }
- }
-
-function send(){
- let input=document.getElementById("message");
- let text=input.value.trim();
- if(!text)return;
- const chat=document.getElementById("chat");
- const box=document.createElement("div");
- box.className="msg user";
- box.textContent="YOU: "+text;
- chat.appendChild(box);
- input.value="";
-
- let t=text.toLowerCase();
- let answer="Command received. My AI brain still needs to be connected.";
- if(t.includes("hello")||t.includes("hi"))
-  answer="Hello! JARVIS is online. How can I help?";
- else if(t.includes("your name"))
-  answer="I am JARVIS, your personal assistant.";
- else if(t.includes("who are you"))
-  answer="I am JARVIS. Your personal digital assistant.";
- else if(t.includes("time"))
-  answer="The time is "+new Date().toLocaleTimeString();
- reply(answer);
-}
-
-function toggleVoice(){
- voiceOn=!voiceOn;
- document.getElementById("voiceBtn").textContent=
- voiceOn?"🔊 VOICE ON":"🔇 VOICE OFF";
-}
-
-function listen(){
- const Recognition=window.SpeechRecognition||
- window.webkitSpeechRecognition;
- if(!Recognition){
-  document.getElementById("status").textContent=
-  "Speech recognition unavailable in this browser";
+ if (!voiceOn || !("speechSynthesis" in window)) {
   return;
  }
- let rec=new Recognition();
- rec.lang=document.getElementById("language").value;
- rec.onstart=()=>document.getElementById("status").textContent="LISTENING...";
- rec.onresult=e=>{
-  document.getElementById("message").value=
-  e.results[0][0].transcript;
-  send();
- };
- rec.onend=()=>document.getElementById("status").textContent="SYSTEM ONLINE";
- rec.start();
+
+ speechSynthesis.cancel();
+
+ const speech = new SpeechSynthesisUtterance(text);
+ const lang = document.getElementById("language").value;
+
+ speech.lang = lang;
+ speech.rate = 0.88;
+ speech.pitch = 0.85;
+ speech.volume = 1;
+
+ const voices = speechSynthesis.getVoices();
+
+ let selectedVoice = null;
+
+ if (lang.startsWith("en")) {
+  selectedVoice =
+   voices.find(v =>
+    v.lang === "en-GB" &&
+    /male|daniel|oliver|george/i.test(v.name)
+   ) ||
+   voices.find(v => v.lang === "en-GB") ||
+   voices.find(v => v.lang.startsWith("en"));
+ } else {
+  selectedVoice =
+   voices.find(v =>
+    v.lang.toLowerCase() === lang.toLowerCase()
+   );
+ }
+
+ if (selectedVoice) {
+  speech.voice = selectedVoice;
+ }
+
+ speechSynthesis.speak(speech);
 }
-</script>
-</body>
-</html>
+
+
+// SEND MESSAGE TO REAL AI
+
+async function send() {
+
+ if (busy) return;
+
+ const input = document.getElementById("message");
+ const sendBtn = document.getElementById("sendBtn");
+
+ const text = input.value.trim();
+
+ if (!text) return;
+
+ addMessage("YOU", text, "msg user");
+
+ input.value = "";
+
+ const loading = addMessage("JARVIS", "Thinking...");
+
+ busy = true;
+ sendBtn.disabled = true;
+
+ document.getElementById("status").textContent =
+  "PROCESSING REQUEST...";
+
+ try {
+
+  const response = await fetch(API_URL, {
+   method: "POST",
+
+   headers: {
+    "Content-Type": "application/json"
+   },
+
+   body: JSON.stringify({
+    message: text,
+    language: document.getElementById("language").value
+   })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+   throw new Error(data.error || "AI request failed");
+  }
+
+  loading.remove();
+
+  if (typeof data.reply !== "string" || !data.reply.trim()) {
+   throw new Error("Empty AI response");
+  }
+
+  reply(data.reply);
+
+  document.getElementById("status").textContent =
+   "SYSTEM ONLINE";
+
+ } catch (error) {
+
