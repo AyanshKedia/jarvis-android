@@ -355,3 +355,92 @@ async function send() {
 
  } catch (error) {
 
+ console.error("JARVIS ERROR:", error);
+
+ loading.querySelector("div").textContent =
+  "Connection failed. Please try again.";
+
+ document.getElementById("status").textContent =
+  "CONNECTION ERROR";
+
+} finally {
+
+ busy = false;
+ sendBtn.disabled = false;
+
+ }
+}
+
+
+// ENTER KEY TO SEND
+
+document.getElementById("message").addEventListener(
+ "keydown",
+ function(event) {
+  if (event.key === "Enter") send();
+ }
+);
+
+
+// VOICE ON / OFF
+
+function toggleVoice() {
+
+ voiceOn = !voiceOn;
+
+ document.getElementById("voiceBtn").textContent =
+  voiceOn ? "🔊 VOICE ON" : "🔇 VOICE OFF";
+
+ if (!voiceOn && "speechSynthesis" in window) {
+  speechSynthesis.cancel();
+ }
+}
+
+
+// MICROPHONE
+
+function listen() {
+
+ const Recognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+ if (!Recognition) {
+  document.getElementById("status").textContent =
+   "MICROPHONE NOT SUPPORTED";
+  return;
+ }
+
+ const rec = new Recognition();
+
+ rec.lang = document.getElementById("language").value;
+
+ rec.onstart = function() {
+  document.getElementById("status").textContent =
+   "LISTENING...";
+ };
+
+ rec.onresult = function(event) {
+  document.getElementById("message").value =
+   event.results[0][0].transcript;
+  send();
+ };
+
+ rec.onerror = function() {
+  document.getElementById("status").textContent =
+   "MICROPHONE ERROR";
+ };
+
+ rec.onend = function() {
+  if (!busy) {
+   document.getElementById("status").textContent =
+    "SYSTEM ONLINE";
+  }
+ };
+
+ rec.start();
+}
+
+</script>
+</body>
+</html>
